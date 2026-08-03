@@ -30,7 +30,8 @@ public class VRPlatform extends AbstractPlatform {
                             PackageInfo packageInfo = pm.getPackageInfo(app.packageName, 0);
                             installDate = packageInfo.firstInstallTime;
                         } catch (PackageManager.NameNotFoundException e) {
-                            throw new RuntimeException(e);
+                            Log.w("PiLauncher", "App not installed: " + app.packageName);
+                            continue;
                         }
                         SettingsProvider.installDates.put(app.packageName, installDate);
                     }
